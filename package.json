@@ -7,7 +7,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "db:migrate": "npm run db:migrate -w apps/api",
     "db:seed": "npm run db:seed -w apps/api",
-    "db:reset": "docker compose down -v && docker compose up -d --wait && npm run db:migrate && npm run db:seed"
+    "db:reset": "docker compose down -v && docker compose up -d --wait && npm run db:migrate && npm run db:seed",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose stop"
   },
   "keywords": [],
   "type": "commonjs",
