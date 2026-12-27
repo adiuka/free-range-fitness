@@ -36,11 +36,11 @@ You need Node.js, npm, Git and Docker with Docker Compose.
 git clone <repository-url>
 cd outdoor-workout
 npm install
-cp apps/api/.env.example apps/api/.env
+cp apps/server/.env.example apps/server/.env
 docker compose up -d --wait
-npm run db:migrate -w apps/api
-npm run db:seed -w apps/api
-npm run dev -w apps/web
+npm run db:migrate -w apps/server
+npm run db:seed -w apps/server
+npm run dev -w apps/client
 ```
 
 The web app runs at http://localhost:5173 by default.
@@ -50,8 +50,8 @@ The web app runs at http://localhost:5173 by default.
 After editing `schema.ts`, create and apply a migration, then commit the generated files:
 
 ```bash
-npm run db:generate -w apps/api
-npm run db:migrate -w apps/api
+npm run db:generate -w apps/server
+npm run db:migrate -w apps/server
 ```
 
 To reset the database (**this deletes all local data**):
@@ -59,8 +59,8 @@ To reset the database (**this deletes all local data**):
 ```bash
 docker compose down -v
 docker compose up -d --wait
-npm run db:migrate -w apps/api
-npm run db:seed -w apps/api
+npm run db:migrate -w apps/server
+npm run db:seed -w apps/server
 ```
 
 ## Contributing
