@@ -5,12 +5,12 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "db:migrate": "npm run db:migrate -w apps/api",
-    "db:seed": "npm run db:seed -w apps/api",
+    "db:migrate": "npm run db:migrate -w apps/server",
+    "db:seed": "npm run db:seed -w apps/server",
     "db:reset": "docker compose down -v && docker compose up -d --wait && npm run db:migrate && npm run db:seed",
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose stop",
-    "dev:api": "npm run dev -w apps/api"
+    "dev:server": "npm run dev -w apps/server"
   },
   "keywords": [],
   "type": "commonjs",
