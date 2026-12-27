@@ -9,7 +9,8 @@
     "db:seed": "npm run db:seed -w apps/api",
     "db:reset": "docker compose down -v && docker compose up -d --wait && npm run db:migrate && npm run db:seed",
     "db:up": "docker compose up -d --wait",
-    "db:down": "docker compose stop"
+    "db:down": "docker compose stop",
+    "dev": "tsx watch src/index.ts"
   },
   "keywords": [],
   "type": "commonjs",
