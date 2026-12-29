@@ -11,7 +11,8 @@
     "db:up": "docker compose up -d --wait",
     "db:down": "docker compose stop",
     "dev:server": "npm run dev -w apps/server",
-    "dev:client": "npm run dev -w apps/client"
+    "dev:client": "npm run dev -w apps/client",
+    "dev": "concurrently -n server,client -c green,blue \"npm:dev:server\" \"npm:dev:client\""
   },
   "keywords": [],
   "type": "commonjs",
@@ -23,5 +24,8 @@
     "esbuild@0.18.20": true,
     "esbuild@0.25.12": true,
     "esbuild@0.28.2": true
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0"
   }
 }
