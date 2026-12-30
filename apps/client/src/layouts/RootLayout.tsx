@@ -1,11 +1,12 @@
 import { Link, Outlet } from 'react-router';
+import NavigationComponent from '../components/NavigationComponent';
 
 const RootLayout = () => {
   return (
 		<>
-			<nav className='flex gap-4 border-b p-4'>
-				<Link to="/">Home</Link>
-				<Link to="/spots">Spots</Link>
+			<nav className='flex gapx-4 border-b px-4'>
+				<NavigationComponent label='Home' />
+				<NavigationComponent label='Spots' link='/spots' />
 			</nav>
 			<main className='mx-auto max-w-7x1 p-4'>
 				<Outlet />
