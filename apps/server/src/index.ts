@@ -1,7 +1,8 @@
 import 'dotenv/config';
 import express from 'express';
 import { drizzle } from 'drizzle-orm/node-postgres';
-import { facilities, spots } from './db/schema';
+import { facilities, spots, spotFacilities } from './db/schema';
+import { eq } from 'drizzle-orm';
 
 const PORT = 3000;
 
@@ -12,8 +13,17 @@ app.get('/facilities', async (req, res) => {
 	res.json(await db.select().from(facilities));
 });
 
-app.get('/sports', async (req, res) => {
-	res.json(await db.select().from(spots));
+app.get('/spots', async (_req, res) => {
+  const allSpots = await db.select().from(spots);
+  const links = await db
+    .select({ spotId: spotFacilities.spotId, name: facilities.name })
+    .from(spotFacilities)
+    .innerJoin(facilities, eq(spotFacilities.facilityId, facilities.id));
+
+  res.json(allSpots.map((spot) => ({
+    ...spot,
+    facilities: links.filter((l) => l.spotId === spot.id).map((l) => l.name),
+  })));
 });
 
 app.listen(PORT, () => console.log(`Server is running on port ${PORT}`));
