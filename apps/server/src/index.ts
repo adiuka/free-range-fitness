@@ -13,7 +13,7 @@ app.get('/facilities', async (req, res) => {
 	res.json(await db.select().from(facilities));
 });
 
-app.get('/spots', async (_req, res) => {
+app.get('/spots', async (req, res) => {
   const allSpots = await db.select().from(spots);
   const links = await db
     .select({ spotId: spotFacilities.spotId, name: facilities.name })
