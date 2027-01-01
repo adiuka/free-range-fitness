@@ -1,8 +1,4 @@
-type Spot = {
-  id: number;
-  name: string;
-  facilities: string[];
-};
+import type { Spot } from '../types/spot';
 
 const SpotCard = ({ name, facilities}: Omit<Spot, 'id'>) => {
   return (
